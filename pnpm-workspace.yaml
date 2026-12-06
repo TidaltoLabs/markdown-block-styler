@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@tidaltolabs/markdown-echarts@0.5.2'

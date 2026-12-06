@@ -1,0 +1,123 @@
+/**
+ * @tidaltolabs/markdown-block-styler 可选基础样式层（全 CSS Custom Properties 消费，无优先级冲突）。
+ */
+
+.md-bs-heading-anchor {
+  margin-left: 0.4em;
+  opacity: 0.45;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.md-bs-heading-anchor:hover {
+  opacity: 0.9;
+}
+
+.md-bs-table-wrap {
+  overflow-x: auto;
+  margin: 0.85em 0;
+  border-radius: var(--md-bs-radius, 12px);
+  border: 1px solid var(--md-bs-border-color, #e2e8f0);
+  background: var(--md-bs-surface-bg, transparent);
+}
+
+.md-bs-table-wrap table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.md-bs-table-wrap th[data-align="right"],
+.md-bs-table-wrap td[data-align="right"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-bs-table-wrap th[data-align="center"],
+.md-bs-table-wrap td[data-align="center"] {
+  text-align: center;
+}
+
+.md-bs-fence-wrap {
+  margin: 0.85em 0;
+  border-radius: var(--md-bs-radius, 12px);
+  border: 1px solid var(--md-bs-border-color, #e2e8f0);
+  overflow: hidden;
+  background: var(--md-bs-fence-bg, #f8fafc);
+}
+
+.md-bs-fence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-bottom: 1px solid var(--md-bs-border-color, #e2e8f0);
+  font-size: 0.75rem;
+  color: var(--md-bs-muted-color, #64748b);
+  background: var(--md-bs-fence-header-bg, rgba(241, 245, 249, 0.7));
+}
+
+.md-bs-fence-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.md-bs-fence-copy {
+  cursor: pointer;
+  border: 1px solid var(--md-bs-border-color, #cbd5e1);
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  padding: 0.125rem 0.55rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.md-bs-fence-copy:hover {
+  background: var(--md-bs-hover-bg, rgba(148, 163, 184, 0.14));
+}
+
+.md-bs-fence-wrap pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.md-bs-callout {
+  margin: 0.85em 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--md-bs-callout-radius, 10px);
+  border: 1px solid var(--md-bs-border-color, #e2e8f0);
+  border-left: 4px solid var(--md-bs-note-color, #3b82f6);
+  background: var(--md-bs-callout-bg, rgba(59, 130, 246, 0.06));
+}
+
+.md-bs-callout-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.35rem;
+  color: var(--md-bs-callout-title-color, inherit);
+}
+
+.md-bs-callout[data-callout="tip"] {
+  border-left-color: var(--md-bs-tip-color, #10b981);
+  background: var(--md-bs-tip-bg, rgba(16, 185, 129, 0.06));
+}
+
+.md-bs-callout[data-callout="important"] {
+  border-left-color: var(--md-bs-important-color, #8b5cf6);
+  background: var(--md-bs-important-bg, rgba(139, 92, 246, 0.06));
+}
+
+.md-bs-callout[data-callout="warning"] {
+  border-left-color: var(--md-bs-warning-color, #f59e0b);
+  background: var(--md-bs-warning-bg, rgba(245, 158, 11, 0.07));
+}
+
+.md-bs-callout[data-callout="caution"] {
+  border-left-color: var(--md-bs-caution-color, #ef4444);
+  background: var(--md-bs-caution-bg, rgba(239, 68, 68, 0.06));
+}

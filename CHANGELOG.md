@@ -1,0 +1,20 @@
+---
+title: 变更记录
+type: changelog
+status: active
+updated: 2026-12-06
+related:
+  - "[[ROADMAP]]"
+---
+
+# CHANGELOG · @tidaltolabs/markdown-block-styler
+
+## [0.1.0] - 2026-12-06
+
+### 新增
+- 发布 `@tidaltolabs/markdown-block-styler` 初始正式版，标准 `markdown-it` 同构插件（零运行时第三方依赖）
+- **可扩展自定义围栏系统**：提供 `createBlockStylerRegistry()`、`defineFenceRule()`、`defineFenceExtension()`、`createPassthroughFenceRule()` 与 `createCodeBlockWrapRule()`，支持按优先级匹配的 `passthrough`（透传给 `markdown-echarts` 等插件）、`wrap`（包语义容器及复制/语言头部）、`render`（完全自定义输出及空返回/异常自动降级）
+- **标题增强（`headings`）**：按级别过滤、注入动态类名/属性、安全唯一化 `slugify` 与装饰性前置/后置锚点插槽
+- **表格增强（`tables`）**：自适应滚动外框、`data-rows`/`data-cols` 属性注入及排除 ID/编号/年份列后的纯数值列自动 `data-align="right"` 右对齐
+- **引用与 Callout（`blockquotes`）**：原生识别 `[!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]` 及自定义 Callout 变体并提取安全转义标题栏
+- **安全契约与样式**：导出 `BLOCK_STYLER_SANITIZE_ALLOWLIST` 与可选零依赖 CSS 变量层 `@tidaltolabs/markdown-block-styler/styles.css`
