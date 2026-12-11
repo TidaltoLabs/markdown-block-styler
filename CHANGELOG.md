@@ -2,12 +2,17 @@
 title: 变更记录
 type: changelog
 status: active
-updated: 2026-12-06
+updated: 2026-12-11
 related:
   - "[[ROADMAP]]"
 ---
 
 # CHANGELOG · @tidaltolabs/markdown-block-styler
+
+## [0.1.1] - 2026-12-11
+
+### 维护
+- 切换发布流水线至 GitHub Actions npm OIDC Trusted Publishing 溯源发布并完成版本验证。
 
 ## [0.1.0] - 2026-12-06
 

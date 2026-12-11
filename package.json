@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/markdown-block-styler",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "markdown-it 声明式块级渲染注册表与可扩展自定义围栏插件（标题、表格、Callout 与自定义围栏）",
   "license": "Apache-2.0",
   "author": "TidaltoLabs",
