@@ -71,11 +71,15 @@ describe("co-existence & idempotency (@tidaltolabs/markdown-echarts 共存测试
     expect(out).not.toContain("md-bs-table-wrap");
   });
 
-  it("纯 ESM BLOCK_STYLER_CSS 与 styles/block-styler.css 完全同源且包含 .md-bs-callout", () => {
+  it("纯 ESM BLOCK_STYLER_CSS 与 styles/block-styler.css 完全同源且包含 .md-bs-callout 与高优先级结构复位规则", () => {
     const rawCssPath = join(fileURLToPath(new URL("..", import.meta.url)), "styles", "block-styler.css");
     const rawCss = readFileSync(rawCssPath, "utf8");
     expect(BLOCK_STYLER_CSS.length).toBeGreaterThan(0);
     expect(BLOCK_STYLER_CSS).toContain(".md-bs-callout");
+    expect(BLOCK_STYLER_CSS).toContain("a.md-bs-heading-anchor.md-bs-heading-anchor");
+    expect(BLOCK_STYLER_CSS).toContain(".md-bs-table-wrap.md-bs-table-wrap table");
+    expect(BLOCK_STYLER_CSS).toContain(".md-bs-fence-wrap.md-bs-fence-wrap pre");
+    expect(BLOCK_STYLER_CSS).toContain("border: 0;");
     expect(BLOCK_STYLER_CSS).toBe(rawCss);
     expect(subPathCss).toBe(BLOCK_STYLER_CSS);
     expect(defaultCss).toBe(BLOCK_STYLER_CSS);

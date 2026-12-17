@@ -1,8 +1,8 @@
 /**
- * @tidaltolabs/markdown-block-styler 可选基础样式层（全 CSS Custom Properties 消费，无优先级冲突）。
+ * @tidaltolabs/markdown-block-styler 可选基础样式层（全 CSS Custom Properties 消费，结构复位规则具备 0,2,1 优先级以避免被主题样式覆盖）。
  */
 
-.md-bs-heading-anchor {
+a.md-bs-heading-anchor.md-bs-heading-anchor {
   margin-left: 0.4em;
   opacity: 0.45;
   text-decoration: none;
@@ -21,9 +21,10 @@
   background: var(--md-bs-surface-bg, transparent);
 }
 
-.md-bs-table-wrap table {
+.md-bs-table-wrap.md-bs-table-wrap table {
   width: 100%;
   margin: 0;
+  border: 0;
   border-collapse: collapse;
 }
 
@@ -80,7 +81,7 @@
   background: var(--md-bs-hover-bg, rgba(148, 163, 184, 0.14));
 }
 
-.md-bs-fence-wrap pre {
+.md-bs-fence-wrap.md-bs-fence-wrap pre {
   margin: 0;
   border: 0;
   border-radius: 0;

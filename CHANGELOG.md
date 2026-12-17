@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-block-styler
 
+## [0.7.3] - 2026-12-18
+
+- 将 `a.md-bs-heading-anchor.md-bs-heading-anchor`、`.md-bs-table-wrap.md-bs-table-wrap table`（补充 `border: 0;`）与 `.md-bs-fence-wrap.md-bs-fence-wrap pre` 优先级提升至 `(0, 2, 1)` 并重生成 `BLOCK_STYLER_CSS`，确保与全部 `markdown-themes` 组合挂载时零级联覆盖；
+- 对齐上游 `@tidaltolabs/markdown-echarts@^0.7.3` 并随 `markdown-kit` 全生态锁步升版至 `0.7.3`。
+
 ## [0.7.2] - 2026-12-17
 
 - 新增纯 ESM 样式字符串常量 `BLOCK_STYLER_CSS`（同时由主入口 `.` 与子路径 `./styles` 导出），消除浏览器集成与单测中的 `?raw` 构建器耦合，同时 100% 兼容原有 `./styles.css`；
