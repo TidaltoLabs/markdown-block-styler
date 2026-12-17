@@ -1,13 +1,18 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { markdownItECharts } from "@tidaltolabs/markdown-echarts";
 import MarkdownIt from "markdown-it";
 import { describe, expect, it } from "vitest";
 
 import {
+  BLOCK_STYLER_CSS,
   createBlockStylerRegistry,
   createCodeBlockWrapRule,
   createPassthroughFenceRule,
   markdownBlockStyler,
 } from "../src/index.js";
+import defaultCss, { BLOCK_STYLER_CSS as subPathCss } from "../src/generated/styles.js";
 
 describe("co-existence & idempotency (@tidaltolabs/markdown-echarts 共存测试)", () => {
   const sampleDoc = [
@@ -64,5 +69,15 @@ describe("co-existence & idempotency (@tidaltolabs/markdown-echarts 共存测试
     const out = md.render("| Col |\n| --- |\n| 1 |");
     expect(out.match(/updated-wrap/gu)?.length).toBe(1);
     expect(out).not.toContain("md-bs-table-wrap");
+  });
+
+  it("纯 ESM BLOCK_STYLER_CSS 与 styles/block-styler.css 完全同源且包含 .md-bs-callout", () => {
+    const rawCssPath = join(fileURLToPath(new URL("..", import.meta.url)), "styles", "block-styler.css");
+    const rawCss = readFileSync(rawCssPath, "utf8");
+    expect(BLOCK_STYLER_CSS.length).toBeGreaterThan(0);
+    expect(BLOCK_STYLER_CSS).toContain(".md-bs-callout");
+    expect(BLOCK_STYLER_CSS).toBe(rawCss);
+    expect(subPathCss).toBe(BLOCK_STYLER_CSS);
+    expect(defaultCss).toBe(BLOCK_STYLER_CSS);
   });
 });

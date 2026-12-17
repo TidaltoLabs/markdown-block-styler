@@ -6,6 +6,7 @@ import type {
   SanitizeAllowlist,
 } from "../../src/index.js";
 import {
+  BLOCK_STYLER_CSS,
   createBlockStylerRegistry,
   createCodeBlockWrapRule,
   createPassthroughFenceRule,
@@ -13,6 +14,7 @@ import {
   defineFenceRule,
   markdownBlockStyler,
 } from "../../src/index.js";
+import { BLOCK_STYLER_CSS as subPathStylesCss } from "../../src/generated/styles.js";
 
 const mermaidRule: FenceRuleConfig = defineFenceRule({
   name: "mermaid",
@@ -35,6 +37,11 @@ const registry: BlockStylerRegistry = createBlockStylerRegistry({
 
 const allowlist: SanitizeAllowlist = registry.getSanitizeAllowlist();
 void allowlist;
+
+const cssStringCheck: string = BLOCK_STYLER_CSS;
+const subPathCssCheck: string = subPathStylesCss;
+void cssStringCheck;
+void subPathCssCheck;
 
 const md = new MarkdownIt({ html: false }).use(markdownBlockStyler, registry);
 void md;

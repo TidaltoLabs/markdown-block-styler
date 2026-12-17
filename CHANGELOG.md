@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-block-styler
 
+## [0.7.2] - 2026-12-17
+
+- 新增纯 ESM 样式字符串常量 `BLOCK_STYLER_CSS`（同时由主入口 `.` 与子路径 `./styles` 导出），消除浏览器集成与单测中的 `?raw` 构建器耦合，同时 100% 兼容原有 `./styles.css`；
+- 对齐上游 `@tidaltolabs/markdown-echarts@^0.7.2` 并随 `markdown-kit` 全生态锁步升版至 `0.7.2`。
+
 ## [0.7.1] - 2026-12-17
 
 - 同步对齐上游 L0 `0.7.1` 依赖并随 `markdown-kit` 全生态锁步升版至 `0.7.1`。

@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/markdown-block-styler",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "markdown-it 声明式块级渲染注册表与可扩展自定义围栏插件（标题、表格、Callout 与自定义围栏）",
   "license": "Apache-2.0",
   "author": "TidaltoLabs",
@@ -30,6 +30,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./styles": {
+      "types": "./dist/generated/styles.d.ts",
+      "import": "./dist/generated/styles.js"
+    },
     "./styles.css": {
       "default": "./styles/block-styler.css"
     }
@@ -48,17 +52,18 @@
   "packageManager": "pnpm@11.5.0",
   "scripts": {
     "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
-    "build": "tsc -p tsconfig.json",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false && tsc -p tests/types/tsconfig.json --pretty false",
+    "generate:styles": "node scripts/generate-styles-module.mjs",
+    "build": "pnpm run generate:styles && tsc -p tsconfig.json",
+    "test": "pnpm run generate:styles && vitest run",
+    "test:coverage": "pnpm run generate:styles && vitest run --coverage",
+    "typecheck": "pnpm run generate:styles && tsc -p tsconfig.json --noEmit --pretty false && tsc -p tests/types/tsconfig.json --pretty false",
     "verify": "pnpm run typecheck && pnpm run test:coverage && pnpm run build"
   },
   "peerDependencies": {
     "markdown-it": "^14.3.0"
   },
   "devDependencies": {
-    "@tidaltolabs/markdown-echarts": "^0.7.1",
+    "@tidaltolabs/markdown-echarts": "^0.7.2",
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "^4.1.12",

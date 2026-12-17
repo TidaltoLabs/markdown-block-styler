@@ -1,3 +1,4 @@
+export { BLOCK_STYLER_CSS } from "./generated/styles.js";
 export { buildCalloutVariantMap, DEFAULT_CALLOUT_VARIANTS } from "./callout-analyzer.js";
 export { escapeAttr, escapeHtml, renderAttrs, resolveWrapperTag } from "./escape.js";
 export { parseFenceInfo } from "./info-parser.js";
