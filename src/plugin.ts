@@ -335,6 +335,13 @@ export function markdownBlockStyler(
   // 2.2 table_open / table_close
   const prevTableOpen = md.renderer.rules.table_open ?? defaultRenderToken;
   const prevTableClose = md.renderer.rules.table_close ?? defaultRenderToken;
+  const EMPTY_TABLE_META: TableAnalysisMeta = {
+    rowCount: 0,
+    colCount: 0,
+    explicitAligns: [],
+    resolvedAligns: [],
+    numericColumns: [],
+  };
 
   const resolveTableWrapper = (
     tCfg: NonNullable<BlockStylerPluginOptions["tables"]>,
@@ -351,13 +358,7 @@ export function markdownBlockStyler(
     const tCfg = snapshot.config.tables;
     if (!tCfg) return base;
     const tok = tokens[idx]!;
-    const meta = getOrCreateEnvState(env).tableMeta.get(tok) ?? {
-      rowCount: 0,
-      colCount: 0,
-      explicitAligns: [],
-      resolvedAligns: [],
-      numericColumns: [],
-    };
+    const meta = getOrCreateEnvState(env).tableMeta.get(tok) ?? EMPTY_TABLE_META;
     const wrapper = resolveTableWrapper(tCfg, meta);
     const header = tCfg.headerHtml
       ? tCfg.headerHtml(meta, createHelpers(() => prevTableOpen(tokens, idx, options, env, self)))
@@ -370,13 +371,17 @@ export function markdownBlockStyler(
     const base = prevTableClose(tokens, idx, options, env, self);
     const tCfg = snapshot.config.tables;
     if (!tCfg) return base;
-    const wrapper = resolveTableWrapper(tCfg, {
-      rowCount: 0,
-      colCount: 0,
-      explicitAligns: [],
-      resolvedAligns: [],
-      numericColumns: [],
-    });
+    const envState = getOrCreateEnvState(env);
+    const closeLevel = tokens[idx]!.level;
+    let meta: TableAnalysisMeta = EMPTY_TABLE_META;
+    for (let j = idx - 1; j >= 0; j -= 1) {
+      const candidate = tokens[j]!;
+      if (candidate.type === "table_open" && candidate.level === closeLevel) {
+        meta = envState.tableMeta.get(candidate) ?? EMPTY_TABLE_META;
+        break;
+      }
+    }
+    const wrapper = resolveTableWrapper(tCfg, meta);
     if (!wrapper) return base;
     return `${base}${renderWrapperClose(wrapper, snapshot.config.allowedWrapperTags)}`;
   };

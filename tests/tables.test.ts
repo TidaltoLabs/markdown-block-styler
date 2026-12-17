@@ -55,13 +55,16 @@ describe("tables", () => {
 
     const mdCustom = new MarkdownIt({ html: false }).use(markdownBlockStyler, {
       tables: {
-        wrapContainer: (meta) => ({
-          tag: "section",
-          className: `tbl-box-${meta.colCount}`,
-        }),
+        wrapContainer: (meta) =>
+          meta.rowCount > 0
+            ? { tag: "section", className: `tbl-box-${meta.colCount}` }
+            : { tag: "div", className: "tbl-empty" },
       },
     });
-    expect(mdCustom.render("| X | Y |\n| :--- | --- |\n| 1 | 2 |")).toContain('<section class="tbl-box-2">');
+    const customHtml = mdCustom.render("| X | Y |\n| :--- | --- |\n| 1 | 2 |");
+    expect(customHtml).toContain('<section class="tbl-box-2">');
+    expect(customHtml).toContain("</table>\n</section>");
+    expect(mdCustom.render("| X |\n| --- |\n| 1 |", "raw-env" as never)).toContain("</table>\n</div>");
 
     const mdStaticWrap = new MarkdownIt({ html: false }).use(markdownBlockStyler, {
       tables: {

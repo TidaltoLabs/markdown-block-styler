@@ -152,6 +152,11 @@ describe("fences & custom fence extensions", () => {
             throw new Error("fatal");
           },
         },
+        createCodeBlockWrapRule({
+          match: "i18n",
+          copyButtonText: "Copy",
+          copyAriaLabel: "Copy code",
+        }),
         createCodeBlockWrapRule({ match: "plain", showCopyButton: false }),
       ],
     });
@@ -161,6 +166,8 @@ describe("fences & custom fence extensions", () => {
     expect(md.render("```safe-err\nok\n```")).toContain("<pre><code");
     expect(md.render("```unmatched\nok\n```")).toContain("<pre><code");
     expect(md.render("```\nempty\n```")).toContain("<pre><code");
+    const i18nHtml = md.render("```i18n\nconsole.log(1)\n```");
+    expect(i18nHtml).toContain('aria-label="Copy code">Copy</button>');
     const plain = md.render("```plain\ncode\n```");
     expect(plain).toContain("md-bs-fence-wrap");
     expect(plain).not.toContain("data-copy-code");

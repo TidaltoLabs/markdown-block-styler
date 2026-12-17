@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-block-styler
 
+## [0.7.0] - 2026-12-17
+
+- 修复 `table_close` 钩子使用空占位 meta 导致动态 `wrapContainer` 开闭标签不一致的问题，并在 `createCodeBlockWrapRule` 新增 `copyButtonText` 与 `copyAriaLabel` 国际化配置。
+- 对齐 L0 `0.7.0` 依赖并全生态锁步统一升版至 `0.7.0`。
+
 ## [0.6.0] - 2026-12-15
 
 - 随 `markdown-kit` 全生态锁步统一升级版本号至 `0.6.0`，开发测试依赖同步对齐 `@tidaltolabs/markdown-echarts@^0.6.0`。

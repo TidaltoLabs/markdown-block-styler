@@ -61,6 +61,8 @@ export function createCodeBlockWrapRule(options: {
   priority?: number;
   name?: string;
   showCopyButton?: boolean;
+  copyButtonText?: string;
+  copyAriaLabel?: string;
   className?: string;
 } = {}): WrapFenceRule {
   const showCopy = options.showCopyButton ?? true;
@@ -75,8 +77,12 @@ export function createCodeBlockWrapRule(options: {
         typeof ctx.meta.flags["title"] === "string"
           ? ` · ${helpers.escapeHtml(ctx.meta.flags["title"])}`
           : "";
+      const copyLabel = helpers.escapeHtml(options.copyButtonText ?? "复制");
+      const ariaAttr = options.copyAriaLabel
+        ? ` aria-label="${helpers.escapeAttr(options.copyAriaLabel)}"`
+        : "";
       const copyBtn = showCopy
-        ? `<button type="button" class="md-bs-fence-copy" data-copy-code="true">复制</button>`
+        ? `<button type="button" class="md-bs-fence-copy" data-copy-code="true"${ariaAttr}>${copyLabel}</button>`
         : "";
       return {
         tag: "figure",
