@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-block-styler
 
+## [0.7.4] - 2026-12-18
+
+- 将 `.md-bs-callout` 与 4 类 `[data-callout="tip|important|warning|caution"]` 规则统一提权为 `(0,2,0)` / `(0,3,0)`，兼容 `div`/`blockquote` 且在 `mountStaticStyle` 共存时严格高于主题 `blockquote` 规则；
+- 补齐 `"sideEffects": ["./styles/*.css"]`，对齐 `@tidaltolabs/markdown-echarts@^0.7.4` 并全生态锁步升版至 `0.7.4`。
+
 ## [0.7.3] - 2026-12-18
 
 - 将 `a.md-bs-heading-anchor.md-bs-heading-anchor`、`.md-bs-table-wrap.md-bs-table-wrap table`（补充 `border: 0;`）与 `.md-bs-fence-wrap.md-bs-fence-wrap pre` 优先级提升至 `(0, 2, 1)` 并重生成 `BLOCK_STYLER_CSS`，确保与全部 `markdown-themes` 组合挂载时零级联覆盖；

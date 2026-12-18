@@ -1,5 +1,5 @@
 /**
- * @tidaltolabs/markdown-block-styler 可选基础样式层（全 CSS Custom Properties 消费，结构复位规则具备 0,2,1 优先级以避免被主题样式覆盖）。
+ * @tidaltolabs/markdown-block-styler 可选基础样式层（全 CSS Custom Properties 消费，结构复位与 Callout 规则具备 >= 0,2,0 优先级以避免被主题样式覆盖）。
  */
 
 a.md-bs-heading-anchor.md-bs-heading-anchor {
@@ -87,7 +87,7 @@ a.md-bs-heading-anchor.md-bs-heading-anchor {
   border-radius: 0;
 }
 
-.md-bs-callout {
+.md-bs-callout.md-bs-callout {
   margin: 0.85em 0;
   padding: 0.75rem 1rem;
   border-radius: var(--md-bs-callout-radius, 10px);
@@ -103,22 +103,22 @@ a.md-bs-heading-anchor.md-bs-heading-anchor {
   color: var(--md-bs-callout-title-color, inherit);
 }
 
-.md-bs-callout[data-callout="tip"] {
+.md-bs-callout.md-bs-callout[data-callout="tip"] {
   border-left-color: var(--md-bs-tip-color, #10b981);
   background: var(--md-bs-tip-bg, rgba(16, 185, 129, 0.06));
 }
 
-.md-bs-callout[data-callout="important"] {
+.md-bs-callout.md-bs-callout[data-callout="important"] {
   border-left-color: var(--md-bs-important-color, #8b5cf6);
   background: var(--md-bs-important-bg, rgba(139, 92, 246, 0.06));
 }
 
-.md-bs-callout[data-callout="warning"] {
+.md-bs-callout.md-bs-callout[data-callout="warning"] {
   border-left-color: var(--md-bs-warning-color, #f59e0b);
   background: var(--md-bs-warning-bg, rgba(245, 158, 11, 0.07));
 }
 
-.md-bs-callout[data-callout="caution"] {
+.md-bs-callout.md-bs-callout[data-callout="caution"] {
   border-left-color: var(--md-bs-caution-color, #ef4444);
   background: var(--md-bs-caution-bg, rgba(239, 68, 68, 0.06));
 }
