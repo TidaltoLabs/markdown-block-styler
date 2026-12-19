@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-block-styler
 
+## [0.8.0] - 2026-12-19
+
+### 变更
+- 随 `markdown-kit v0.8.0` 全仓锁步升版发布，对齐 L0 依赖至 `0.8.0`。
+
 ## [0.7.4] - 2026-12-18
 
 - 将 `.md-bs-callout` 与 4 类 `[data-callout="tip|important|warning|caution"]` 规则统一提权为 `(0,2,0)` / `(0,3,0)`，兼容 `div`/`blockquote` 且在 `mountStaticStyle` 共存时严格高于主题 `blockquote` 规则；
