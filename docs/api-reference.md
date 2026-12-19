@@ -1,6 +1,6 @@
 # markdown-block-styler 完整 API 与参数参考
 
-本文档列出 `@tidaltolabs/markdown-block-styler@0.1.1` 的核心插件函数、注册表构造器、全部规则配置项及安全/辅助函数。
+本文档列出 `@tidaltolabs/markdown-block-styler@0.8.1` 的核心插件函数、注册表构造器、全部规则配置项及安全/辅助函数。
 
 ---
 

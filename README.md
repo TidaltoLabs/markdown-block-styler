@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-`markdown-it` 声明式块级渲染注册表与**可扩展自定义围栏**插件（当前版本 `0.1.1`）：统一增强 **标题（Heading）**、**表格（Table）**、**提示块（Callout `[!NOTE]` 等）** 与 **自定义围栏（Fence：`passthrough` / `wrap` / `render`）**，同时零侵入保留既有 `markdown-it` 插件链与 `html: false` XSS 防线。
+`markdown-it` 声明式块级渲染注册表与**可扩展自定义围栏**插件（当前锁步版本 `0.8.1`）：统一增强 **标题（Heading）**、**表格（Table）**、**提示块（Callout `[!NOTE]` 等）** 与 **自定义围栏（Fence：`passthrough` / `wrap` / `render`）**，同时零侵入保留既有 `markdown-it` 插件链与 `html: false` XSS 防线。
 
 ## 核心特性
 

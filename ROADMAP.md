@@ -2,7 +2,7 @@
 title: markdown-block-styler 演进路线图
 type: roadmap
 status: active
-updated: 2026-12-06
+updated: 2026-12-19
 related:
   - "[[AGENTS]]"
   - "[[CHANGELOG]]"
@@ -16,7 +16,7 @@ related:
 | 里程碑 | 目标版本 | 状态 | 核心交付 |
 |---|---|---|---|
 | [[M01-initial-release]] | `0.1.0` | `completed` | `FenceRuleConfig` 具名围栏三模路由（`passthrough`/`wrap`/`render`）、`BlockStylerExtension` 插件扩展体系、Heading/Table/Callout 增强、XSS 防线与 `styles.css` |
-| M02 内置高阶块预设 | `0.2.0` | `planned` | 按需提供官方可选 Callout 图标预设与常见 DSL 围栏适配拓展包 |
+| 锁步演进与样式优先级收口 | `0.6.0`–`0.8.1` | `completed` | 纳入 `markdown-kit` 全 14 仓锁步发版（当前基线 **`0.8.1`**），补齐 `.md-bs-callout` 选择器优先级至 `(0,2,1)` 并声明 `"sideEffects"` |
 
 ## 决策索引
 
