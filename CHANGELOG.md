@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-block-styler
 
+## [0.9.0] - 2026-12-23
+
+### 变更
+- 随 `markdown-kit v0.9.0` 全 15 仓严格锁步对齐发布；同步升级 `@tidaltolabs/markdown-echarts` 至 `^0.9.0`。
+
 ## [0.8.2] - 2026-12-19
 
 ### 变更
