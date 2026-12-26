@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@tidaltolabs/markdown-echarts':
-        specifier: ^0.9.1
-        version: 0.9.1(echarts@6.1.0)(markdown-it@14.3.3)
+        specifier: ^0.9.2
+        version: 0.9.2(echarts@6.1.0)(markdown-it@14.3.3)
       '@types/markdown-it':
         specifier: ^14.1.2
         version: 14.2.0
@@ -173,8 +173,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@tidaltolabs/markdown-echarts@0.9.1':
-    resolution: {integrity: sha512-HwRw8EcZnxQoNXj5T2eqhYqcoJ9x2CHmaWoMH+0z3kx/av3exIXTl3y/EX6Wi3Dj3LANDRk4OHgQSWoU5nqNRQ==}
+  '@tidaltolabs/markdown-echarts@0.9.2':
+    resolution: {integrity: sha512-0dsMzqbvwkZ8rWrLMy8F+N8+8bwnjnAnpQkipu8B68qtHXJTMIvc2E9BBVwewWpVATESVZai30lL5bA4kcdChw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -679,7 +679,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@tidaltolabs/markdown-echarts@0.9.1(echarts@6.1.0)(markdown-it@14.3.3)':
+  '@tidaltolabs/markdown-echarts@0.9.2(echarts@6.1.0)(markdown-it@14.3.3)':
     dependencies:
       echarts: 6.1.0
       markdown-it: 14.3.3
